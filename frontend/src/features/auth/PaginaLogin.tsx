@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Link, useLocation } from 'react-router'
 import { CircleAlert } from 'lucide-react'
 import BlocoAviso from '../../components/ui/BlocoAviso'
+import EntradaSenha from '../../components/ui/EntradaSenha'
 import LogoEnsora from '../../components/ui/LogoEnsora'
 import { CAMINHOS } from '../../lib/caminhos'
 import { avisoDoEstado, textoDoAviso } from './avisos'
@@ -96,11 +97,10 @@ export default function PaginaLogin() {
               <label className={styles.rotulo} htmlFor="senha">
                 Senha
               </label>
-              <input
+              <EntradaSenha
                 ref={campoSenha}
                 id="senha"
                 className={styles.entrada}
-                type="password"
                 autoComplete="current-password"
                 placeholder="••••"
                 value={senha}

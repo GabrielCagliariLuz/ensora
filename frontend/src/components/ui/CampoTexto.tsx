@@ -1,5 +1,6 @@
-import type { KeyboardEvent } from 'react'
+import type { ChangeEvent, KeyboardEvent } from 'react'
 import { focoAutomatico } from '../../lib/foco'
+import EntradaSenha from './EntradaSenha'
 import styles from './CampoTexto.module.css'
 
 type EventoTecla = KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -54,6 +55,22 @@ export default function CampoTexto({
     if (focoInicial && focoAutomatico()) elemento?.setAttribute('autofocus', '')
   }
 
+  const propsDaEntrada = {
+    ref: marcarFoco,
+    id,
+    className: styles.entrada,
+    inputMode: modoEntrada,
+    maxLength,
+    autoComplete: autoCompletar ?? 'off',
+    placeholder,
+    value: valor,
+    onChange: (e: ChangeEvent<HTMLInputElement>) => aoMudar(e.target.value),
+    onKeyDown: aoTeclar,
+    onBlur: aoSair,
+    'aria-invalid': erro ? true : undefined,
+    'aria-describedby': erro ? idErro : undefined,
+  }
+
   return (
     <div className={styles.campo}>
       <label className={styles.rotulo} htmlFor={id}>
@@ -74,23 +91,10 @@ export default function CampoTexto({
           aria-invalid={erro ? true : undefined}
           aria-describedby={erro ? idErro : undefined}
         />
+      ) : tipo === 'password' ? (
+        <EntradaSenha {...propsDaEntrada} />
       ) : (
-        <input
-          ref={marcarFoco}
-          id={id}
-          className={styles.entrada}
-          type={tipo}
-          inputMode={modoEntrada}
-          maxLength={maxLength}
-          autoComplete={autoCompletar ?? 'off'}
-          placeholder={placeholder}
-          value={valor}
-          onChange={(e) => aoMudar(e.target.value)}
-          onKeyDown={aoTeclar}
-          onBlur={aoSair}
-          aria-invalid={erro ? true : undefined}
-          aria-describedby={erro ? idErro : undefined}
-        />
+        <input {...propsDaEntrada} type={tipo} />
       )}
       {erro ? (
         <span id={idErro} className={styles.dica}>
