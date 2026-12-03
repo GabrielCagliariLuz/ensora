@@ -1,0 +1,41 @@
+.envelope {
+  position: relative;
+  display: grid;
+}
+
+/* Espaço para o botão: o texto não passa por baixo do olho. */
+.envelope input {
+  padding-right: 44px;
+}
+
+/* O Edge desenha o próprio olho; fica só o nosso. */
+.envelope input::-ms-reveal {
+  display: none;
+}
+
+.botao {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--graphite);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.botao:hover {
+  color: var(--ink);
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
